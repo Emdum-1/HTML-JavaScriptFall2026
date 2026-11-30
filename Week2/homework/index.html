@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -8,8 +9,10 @@
     <!--PUT YOUR NAME IN THE META TAG FOR AUTHOR-->
     <meta name="author" content="Emmanuel">
     <!--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-->
-    <meta name="description" content="Small programming assignment using events, variables, functions and conditional logic">
+    <meta name="description"
+        content="Small programming assignment using events, variables, functions and conditional logic">
 </head>
+
 <body>
     <!--Main content of the site-->
     <div>
@@ -50,6 +53,7 @@
         //Amount of ammo in the character's inventory
         var inventory = 10
 
+
         //Changes the words between <span> and </span> for each span element
         triggerDisplay.innerHTML = `AMMO: ${currentAmmo}`
         reloadDisplay.innerHTML = `INVENTORY: ${inventory}`
@@ -58,7 +62,7 @@
         Adds functionality to the button so that when it is clicked it will execute the shoot function
         */
         triggerButton.addEventListener(`click`, shoot)
-        reloadDisplay.addEventListener(`click`, reload)
+        reloadButton.addEventListener(`click`, reload)
 
         /*
         When the shoot function is executed by a user/player clicking the trigger button:
@@ -67,11 +71,9 @@
          3. The triggerDisplay text is updated to show the latest value for currentAmmo
          NOTE: the "event" placeholder variable in the parenthesis needs to be there for a function to work when it is executed by a  click or any other type of event listener.
         */
-        function shoot(event)
-        {
+        function shoot(event) {
             currentAmmo--
-            if(currentAmmo<0)
-            {
+            if (currentAmmo < 0) {
                 currentAmmo = 0;
             }
             triggerDisplay.innerHTML = `AMMO: ${currentAmmo}`
@@ -88,41 +90,46 @@
             d. EXTRA CHALLENGE: Figure out how much ammo to load. This will require some math based on how much ammo has been expended and the maximum amount ammo the weapon can hold
         --------------------------------------------------*/
 
-        function reload(event)
-        {
+        function reload(event) {
+            ammoNeeded = max - currentAmmo;
 
-            if (inventory > 0)
-        {
-        if(inventory < 0){
-            inventory = 0;
-           }
-           if(currentAmmo< 6)
-           {
-            currentAmmo++
-            inventory--
-            if(currentAmmo<0)
-            {
-                currentAmmo = 0;
+            if (inventory > 0) {
+
+
+
+
+
+                inventory -= ammoNeeded;
+                if (inventory < 0) {
+                    inventory = 0;
+                }
+                if (currentAmmo < 6) {
+                    currentAmmo += ammoNeeded;
+
+                    if (currentAmmo < 0) {
+                        currentAmmo = 0;
+
+
+
+                    }
+
+                }
+
             }
-           }
-            
-           }
-          
 
-             
             reloadDisplay.innerHTML = `INVENTORY: ${inventory}`
             triggerDisplay.innerHTML = `AMMO: ${currentAmmo}`
-            
         }
 
 
-        
-          
+
+
     </script>
     <br>
     <br>
     <hr>
-     
+
 
 </body>
+
 </html>
