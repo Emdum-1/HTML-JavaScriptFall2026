@@ -32,12 +32,15 @@ var startCooldown = 0;
 function init()
 {
     state = menu
+    
+    avatar.color = `gray`;
 
-    avatar.color = `green`;
+
+
 
     level.x = 0; 
     level.y = 0;
-
+    
     wall[0]=new GameObject();
     wall[0].h = 20;
     wall[0].w = 500;
@@ -71,6 +74,11 @@ function init()
     wall[3].world = level
 
     sword.color = `#000000`;
+
+    redTankSprite.img.scale.x = 0.7
+    redTankSprite.img.scale.y = 0.7
+
+
 }
 
 init();
@@ -154,13 +162,15 @@ function game()
     }
     if(left == true)
     {
-        redTankSprite.angle -= 2
+        redTankSprite.angle -= 2;
+        avatar.angle -= 2;
         
 
     }
     if(right == true)
     {
-        redTankSprite.angle += 2
+        redTankSprite.angle += 2;
+        avatar.angle += 2;
         
     }
     avatar.vx *= .85;
