@@ -132,8 +132,8 @@ class GameObject
         if(
             this.top().y+this.world.y < _point.y+_point.world.y &&
             this.bottom().y+this.world.y > _point.y+_point.world.y &&
-            this.left().x+this.world.x < _point.x+_point.world.y &&
-            this.right().x+this.world.x > _point.x+_point.world.y
+            this.left().x+this.world.x < _point.x+_point.world.x &&
+            this.right().x+this.world.x > _point.x+_point.world.x
         )
         {
             return true

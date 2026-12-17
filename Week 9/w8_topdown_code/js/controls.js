@@ -10,6 +10,12 @@ var up = false;
 var down = false;
 var left = false;
 var right = false;
+var mouse = {
+    x:0,
+    y:0,
+    pressed: false,
+    world: {x:0, y:0}
+}
 
 /*---Key Press Code-----------*/
 
@@ -54,6 +60,8 @@ function move(e)
     const rect = c.getBoundingClientRect()
     mouse.x = e.clientX - rect.left
     mouse.y = e.clientY - rect.top
+
+    console.log(mouse.x, mouse.y);
 }
 function action(e)
 {
