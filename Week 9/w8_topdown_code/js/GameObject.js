@@ -9,8 +9,11 @@ class GameObject
      //object angle
      this.angle = 0;
      //object dimensions
-     this.w=75;
-     this.h=105;
+     this.w= 50;
+     this.h= 70;
+
+    //  avatarWidth.w =75
+    //  avatarHeight.h =105;
      //object velocity
      this.vx=0;
      this.vy=0;

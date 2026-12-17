@@ -21,27 +21,33 @@ var wall = [];
 
 var redTankSprite = new GameObject();
 redTankSprite.setImage("#gTank");
-avatar.Health = 1000;
+avatar.health = 2000;
+var boostSpeed = 0;
+var boostCooldown = 0;
 
 // var turretHead = new GameObject(); 
 var enemyTurrets = [];
 
 var turretHead = new GameObject;
 turretHead.setImage("#tHead");
-turretHead.x = 600
-turretHead.y = 400
+turretHead.img.scale.x = 0.85
+turretHead.img.scale.y = 0.85
+turretHead.x = 1400
+turretHead.y = 250
 turretHead.world = level;
 turretHead.turretShootCooldown = 0;
-turretHead.health = 200;
+turretHead.health = 400;
 enemyTurrets.push(turretHead);
 
 var turretHead2 = new GameObject;
 turretHead2.setImage("#tHead");
-turretHead2.x = 200
-turretHead2.y = 100
+turretHead2.img.scale.x = 0.85
+turretHead2.img.scale.y = 0.85
+turretHead2.x = 0
+turretHead2.y = 250
 turretHead2.world = level;
 turretHead2.turretShootCooldown = 0;
-turretHead2.health = 200;
+turretHead2.health = 400;
 enemyTurrets.push(turretHead2);
 
 // var turretHead2 = new GameObject();
@@ -54,7 +60,7 @@ enemyTurrets.push(turretHead2);
 //var redTankSprite = { image: document.getElementById("rTank"), x: 1, y: 1, moveX: 0, moveY: 0 };
 //var moveDirection = { x: 1, y: 1 };
 var bullets = [];
-var shootCooldown = 0;
+var shootCooldown = 10;
 var startCooldown = 0;
 
 
@@ -110,8 +116,9 @@ function init() {
 
     sword.color = `#000000`;
 
-    redTankSprite.img.scale.x = 0.7
-    redTankSprite.img.scale.y = 0.7
+    redTankSprite.img.scale.x = 0.5
+    redTankSprite.img.scale.y = 0.5
+
 
 
 }
@@ -197,22 +204,35 @@ function game() {
 
 
     sword.x = 10000;
+    if (boostCooldown > 0) {
+        boostCooldown--;
+    }
+    if (sp == true && boostCooldown <= 0) {
+        boostSpeed = 2;
+        boostCooldown = 100;
+
+    }
+    else {
+        boostSpeed = 0;
+    }
+
     if (a == true) {
 
-        avatar.vx += -1;
+        avatar.vx += -(1 + boostSpeed);
     }
     if (d == true) {
 
-        avatar.vx += 1;
+        avatar.vx += (1 + boostSpeed);
     }
     if (w == true) {
 
-        avatar.vy += -1;
+        avatar.vy += -(1 + boostSpeed);
     }
     if (s == true) {
 
-        avatar.vy += 1;
+        avatar.vy += (1 + boostSpeed);
     }
+
     if (up == true) {
         sword.x = avatar.top().x;
         sword.y = avatar.top().y;
@@ -236,13 +256,11 @@ function game() {
         avatar.angle += 2;
 
     }
-    if (sp == true) {
-        avatar.vx *= .95;
-        avatar.vy *= .95;
 
-    }
+
     avatar.vx *= .85;
     avatar.vy *= .85;
+
     avatar.move();
 
 
@@ -303,6 +321,25 @@ function game() {
     avatar.render();
     redTankSprite.graphic();
 
+    ctx.fillStyle = "Black";
+    ctx.font = "30px Arial";
+    ctx.fillText(`Health: ${avatar.health}`, 30, 80);
+
+    ctx.fillStyle = "Black";
+    ctx.font = "20px Arial";
+    if (turretHead.health > 0) {
+        ctx.fillText(`Turret 1 Health: ${turretHead.health}`, 30, 110);
+    } else {
+        ctx.fillText(`Turret 1 Destroyed!`, 30, 110);
+    }
+
+    if (turretHead2.health > 0) {
+        ctx.fillText(`Turret 2 Health: ${turretHead2.health}`, 30, 135);
+    } else {
+        ctx.fillText(`Turret 2 Destroyed!`, 30, 135);
+    }
+   
+
 
 
     for (let i = 0; i < enemyTurrets.length; i++) {
@@ -354,12 +391,13 @@ function game() {
 
 
 
-
         enemyTurrets[i].graphic();
     }
     for (let i = 0; i < turretBullets.length; i++) {
         turretBullets[i].move();
         let hitWall = false;
+
+
 
         for (let j = 0; j < wall.length; j++) {
             if (turretBullets[i].overlaps(wall[j])) {
@@ -368,6 +406,18 @@ function game() {
             }
         }
         turretBullets[i].render();
+
+
+        if (turretBullets[i].overlaps(avatar)) {
+            hitWall = true;
+            avatar.health -= turretBullet.damage;
+        }
+
+
+
+
+
+
         if (hitWall ||
             turretBullets[i].x + level.x < 0 ||
             turretBullets[i].x + level.x > c.width ||
@@ -383,10 +433,30 @@ function game() {
     }
 
 
+    for (let i = 0; i < enemyTurrets.length; i++) {
+        if (enemyTurrets[i].health <= 0) {
+            enemyTurrets.splice(i, 1);
+            i--;
+        }
+    }
+
+
 
     for (let i = 0; i < bullets.length; i++) {
         bullets[i].move();
         let hitWall = false;
+
+        for (let j = 0; j < enemyTurrets.length; j++) {
+            let turret = enemyTurrets[j];
+            if (bullets[i].overlaps(turret)) {
+                turret.health -= bullets[i].damage;
+                hitWall = true;
+                console.log(turret.health);
+                break;
+            }
+
+        }
+
 
         for (let j = 0; j < wall.length; j++) {
             if (bullets[i].overlaps(wall[j])) {
@@ -394,6 +464,9 @@ function game() {
                 break;
             }
         }
+
+
+
         bullets[i].render();
         if (hitWall ||
             bullets[i].x + level.x < 0 ||
@@ -406,6 +479,10 @@ function game() {
 
     }
     console.log(bullets.length);
+
+    if( avatar.health <= 0 || enemyTurrets.length == 0){
+        state = menu
+    }
 
 
 

@@ -10,6 +10,7 @@ var up = false;
 var down = false;
 var left = false;
 var right = false;
+var shift = false;
 var mouse = {
     x:0,
     y:0,
@@ -32,6 +33,7 @@ function press(e)
     if(e.keyCode == 37){left = true;}
     if(e.keyCode == 39){right = true;}
     if(e.keyCode == 32){sp = true;}
+    if(e.keyCode == 30){shift = true}
 }
 
 /*---Key Release Code-----------*/
@@ -47,6 +49,7 @@ function release(e)
     if(e.keyCode == 37){left = false;}
     if(e.keyCode == 39){right = false;}
     if(e.keyCode == 32){sp = false;}
+    if(e.keyCode == 30){shift = false}
 }
 
 var mouse = {x:0 ,y:0, pressed:false, world:{x:0,y:0}}
@@ -61,7 +64,7 @@ function move(e)
     mouse.x = e.clientX - rect.left
     mouse.y = e.clientY - rect.top
 
-    console.log(mouse.x, mouse.y);
+    // console.log(mouse.x, mouse.y);
 }
 function action(e)
 {
